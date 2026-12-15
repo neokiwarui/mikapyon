@@ -39,7 +39,7 @@ const APPS = [
   ['podcast', 'microphone', 'Podcast', 'Podcast / ボイスメモ'],
   ['findmy', 'binoculars', '探す', '探す'],
   ['search', 'magnifying-glass', '検索', 'Google'],
-  ['ai', 'sparkle', 'AI', 'Claude などのAIアプリ'],
+  ['ai', 'sparkle', 'AI', 'Gemini などのAIアプリ'],
   ['train', 'train', '乗換案内', '乗換案内 / Suica'],
   ['food', 'fork-knife', 'ごはん', 'Uber Eats / 出前館 / レシピ'],
   ['game', 'game-controller', 'ゲーム', 'ゲーム'],
@@ -57,6 +57,8 @@ const APPS = [
   ['night', 'moon-stars', 'おやすみ', '睡眠 / 集中モード'],
   ['cat', 'cat', 'ねこ', 'なんでも'],
   ['butterfly', 'butterfly', 'ちょうちょ', 'なんでも'],
+  ['claude', 'asterisk', 'Claude', 'Claude', 5], // 5th field: glyph colour override (orange)
+  ['chatgpt', 'open-ai-logo', 'ChatGPT', 'ChatGPT'],
 ];
 
 // accent decorations, rotated through the set

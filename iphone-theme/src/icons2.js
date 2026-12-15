@@ -59,7 +59,7 @@ function accent(i, s, tile) {
 }
 
 function starGlyphIcon(app, i, s = 1024, { tile = 'silver', colorIdx = null } = {}) {
-  const col = GLYPH[colorIdx ?? (i % GLYPH.length)];
+  const col = GLYPH[colorIdx ?? app[4] ?? (i % GLYPH.length)];
   const cx = s / 2, cy = s * 0.52, r = s * 0.345;
   const g = s * 0.41;
   return L.svgDoc(s, s,
