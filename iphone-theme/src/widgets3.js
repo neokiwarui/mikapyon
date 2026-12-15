@@ -10,12 +10,13 @@ const widgets3 = {
     M.locket('catgirl', 546, 600, 340, 460, { focus: [527, 780] }) +
     P.starTape(250, 290, 250, 72, -38, { seed: 3 }) + P.starTape(830, 930, 250, 72, -38, { seed: 5 }) +
     M.bow(546, 140, 300, { tail: 0.42, ...W3.BOWS.pink })],
-  medium_mika: [[1092, 510], () =>
+  medium_stickers: [[1092, 510], () =>
     P.starBg(1092, 510, { seed: 14, n: 14, rmin: 24, rmax: 54, minGap: 1.5 }) +
-    P.starTape(150, 70, 260, 70, -20, { seed: 2 }) +
-    P.bubbleText('mika', 365, 330, 200, { family: 'MPRoundedBlack' }) +
-    L.sticker(895, 255, 170, (cx, cy, r) => L.artCircle('cat', cx, cy, r)) +
-    P.starTape(960, 440, 200, 60, 24, { seed: 6 })],
+    L.sticker(330, 262, 175, (cx, cy, r) => L.artCircle('catgirl', cx, cy, r)) +
+    L.sticker(770, 262, 175, (cx, cy, r) => L.artCircle('cat', cx, cy, r)) +
+    P.starTape(180, 80, 240, 66, -24, { seed: 2 }) +
+    P.starTape(900, 440, 220, 62, 24, { seed: 6 }) +
+    L.sparkle(550, 150, 26, '#ffffff', null, true) + L.sparkle(560, 360, 16, '#ffffff', null, true)],
   small_cat: [[510, 510], () =>
     P.starBg(510, 510, { seed: 15, n: 8, rmin: 22, rmax: 46, minGap: 1.5 }) +
     L.sticker(255, 262, 175, (cx, cy, r) => L.artCircle('cat', cx, cy, r)) +

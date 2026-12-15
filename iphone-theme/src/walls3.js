@@ -13,16 +13,15 @@ const BOWS = {
 
 function sparkles(list) { return list.map(([x, y, r]) => L.sparkle(x, y, r, '#ffffff', null, true)).join(''); }
 
-function lockCat({ lace = '#cbe1f0', bow = 'pink', lettering = true, seed = 4 } = {}) {
-  const cx = 660, cy = 1800, rx = 460, ry = 620;
+function lockCat({ lace = '#cbe1f0', bow = 'pink', seed = 4, cy = 1560 } = {}) {
+  const cx = 660, rx = 460, ry = 620, dy = cy - 1800;
   return L.svgDoc(W, H,
     P.starBg(W, H, { seed, n: 58, rmin: 30, rmax: 78, minGap: 1.35 }) +
     M.locket('catgirl', cx, cy, rx, ry, { focus: [527, 780], lace }) +
-    P.starTape(300, 1400, 330, 92, -38, { seed: 3 }) +
-    P.starTape(1035, 2270, 330, 92, -38, { seed: 5 }) +
+    P.starTape(300, 1400 + dy, 330, 92, -38, { seed: 3 }) +
+    P.starTape(1035, 2270 + dy, 330, 92, -38, { seed: 5 }) +
     M.bow(cx, cy - ry - 8, 410, { tail: 0.42, ...BOWS[bow] }) +
-    sparkles([[1120, 1450, 30], [1160, 1520, 16], [190, 2080, 26], [240, 2140, 14], [1135, 1960, 20]]) +
-    (lettering ? P.bubbleText('mika', cx, 2670, 250, { family: 'MPRoundedBlack' }) : ''));
+    sparkles([[1120, 1450, 30], [1160, 1520, 16], [190, 2080, 26], [240, 2140, 14], [1135, 1960, 20]].map(([x, y, r]) => [x, y + dy, r])));
 }
 
 function homeCat({ seed = 9 } = {}) {

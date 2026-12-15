@@ -102,13 +102,13 @@ def framed(img, scale=0.3):
     return fr
 
 
-locks = [lock('lock_locket_cat_mika.png', 'lock_locket_cat_mika.png'), lock('lock_locket_cat.png', 'lock_locket_cat.png')]
-homes = [home('home_pink_stars.png', 'medium_mika.png', 'small_cat.png', 'home_pink_stars.png')]
+locks = [lock('lock_locket_cat.png', 'lock_locket_cat.png')]
+homes = [home('home_pink_stars.png', 'medium_stickers.png', 'small_cat.png', 'home_pink_stars.png')]
 
 fr = [framed(x) for x in locks + homes]
 fw, fh = fr[0].width, fr[0].height
 gap = 60
-W = 3 * fw + 4 * gap
+W = len(fr) * fw + (len(fr) + 1) * gap
 H = fh + 2 * gap
 sheet = Image.new('RGBA', (W, H), (244, 174, 210, 255))
 for i, f in enumerate(fr):

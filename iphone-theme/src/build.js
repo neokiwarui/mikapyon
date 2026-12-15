@@ -14,8 +14,7 @@ const only = process.argv[3]; // optional: icons | walls | widgets
       for (const [i, app] of I.APPS.entries()) await R.render(I.glyphIcon(app, i, 512, c), 512, 512, `${OUT}/icons_by_color/${cname}/${app[0]}.png`);
   }
   if (!only || only === 'walls') {
-    await R.render(W3.lockCat({ lettering: true }), W3.W, W3.H, `${OUT}/wallpapers/lock_locket_cat_mika.png`);
-    await R.render(W3.lockCat({ lettering: false }), W3.W, W3.H, `${OUT}/wallpapers/lock_locket_cat.png`);
+    await R.render(W3.lockCat(), W3.W, W3.H, `${OUT}/wallpapers/lock_locket_cat.png`);
     await R.render(W3.homeCat(), W3.W, W3.H, `${OUT}/wallpapers/home_pink_stars.png`);
   }
   if (!only || only === 'widgets')
