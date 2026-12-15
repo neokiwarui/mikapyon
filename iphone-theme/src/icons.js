@@ -84,23 +84,6 @@ function glyphIcon(app, i, s = 1024, colorIdx = null) {
   return L.svgDoc(s, s, body);
 }
 
-// typewriter "tab" icons
-function textIcon(label, num, colorIdx, s = 1024) {
-  const sec = C.sec[colorIdx];
-  const pid = L.id('dots');
-  const fs = label.length > 5 ? s * 0.17 : label.length > 4 ? s * 0.19 : s * 0.22;
-  const body = background(sec, s, pid) +
-    L.paperCard(s * 0.12, s * 0.26, s * 0.76, s * 0.5, -3, { seed: colorIdx + 3, shadow: sec.deep }) +
-    `<g transform="rotate(-3 ${s / 2} ${s / 2})">` +
-    `<text x="${s * 0.5}" y="${s * 0.43}" text-anchor="middle" font-family="FreeMono" font-size="${s * 0.075}" fill="${C.mauveDeep}" letter-spacing="${s * 0.008}">${num}</text>` +
-    L.outlinedText(label, s * 0.5, s * 0.61, fs, { sw: fs * 0.06 }) +
-    `<text x="${s * 0.5}" y="${s * 0.7}" text-anchor="middle" font-family="IPAGothic" font-size="${s * 0.05}" fill="${C.mauveDeep}">${sec.jp}</text>` +
-    `</g>` +
-    L.goldStar(s * 0.8, s * 0.24, s * 0.1, -8) + L.goldStar(s * 0.9, s * 0.35, s * 0.05, 10) +
-    L.tape(s * 0.3, s * 0.255, s * 0.3, s * 0.07, -8, '#e6b9cf', true);
-  return L.svgDoc(s, s, body);
-}
-
 // artwork sticker icons
 function artIcon(key, i, s = 1024) {
   const pid = L.id('g');
@@ -117,4 +100,4 @@ function artIcon(key, i, s = 1024) {
   return L.svgDoc(s, s, body);
 }
 
-module.exports = { APPS, glyphIcon, textIcon, artIcon };
+module.exports = { APPS, glyphIcon, artIcon };

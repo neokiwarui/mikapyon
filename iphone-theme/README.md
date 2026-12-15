@@ -1,31 +1,32 @@
 # Mika's iPhone theme ★
 
-「Mika's NOTEBOOK（Y2K / B5）」と同じデザインで作ったiPhoneテーマです。
-ドット柄の背景、金の星、水色のスカラップ（雲形）フレーム、ピンクのギンガムチェック、縁取りタイプライター文字、パステル6色（NOTE / DIARY / CHARGE / TO DO / STUDY / MONEY）をそのまま使っています。
+ドット柄、金の星、水色のスカラップ（雲形）、ピンクのギンガムチェック、パステルカラーとイラストを使ったiPhoneテーマです。
+壁紙はロック画面とホーム画面のペアで3パターンあります。
 
-![preview](preview/preview_overview.png)
+![preview](preview/overview.png)
 
 ## 中身
 
 | フォルダ | 内容 | サイズ |
 |---|---|---|
-| `wallpapers/` | 壁紙 5枚（ロック画面 2・ホーム画面 3） | 1320×2868 |
+| `wallpapers/` | 壁紙 6枚（ロック画面とホーム画面のペア × 3） | 1320×2868 |
 | `icons/` | アプリアイコン 54種（色はミックス） | 1024×1024 |
 | `icons_by_color/` | 同じ54種を1色にそろえたもの（pink / lavender / blue / mint / yellow / peach） | 512×512 |
-| `icons_tab/` | ノートのインデックス風の文字アイコン 6種（NOTE〜MONEY） | 1024×1024 |
 | `icons_art/` | イラストのステッカーアイコン 9種 | 1024×1024 |
 | `widgets/` | 写真ウィジェット用の画像（小 4・中 3・大 2） | 小 510×510 / 中 1092×510 / 大 1092×1146 |
 | `preview/` | 完成イメージ | |
 
 壁紙は iPhone 16 Pro Max のサイズで作っていますが、ほかの機種でも自動で縮小されてぴったり合います。
 
-### 壁紙
+### 壁紙（ロック画面 ＋ ホーム画面）
 
-- `lock_01_cover.png` … 表紙をそのままロック画面にしたコラージュ（上の方は時計のためにあけてあります）
-- `lock_02_notemood.png` … 「01 NOTE」ページ風
-- `home_01_notebook.png` … 右端にインデックスタブ、下にギンガム（おすすめ）
-- `home_02_gingham.png` … ピンクのギンガムチェック
-- `home_03_polka.png` … 水色の水玉
+| | ロック画面 | ホーム画面 | おすすめウィジェット |
+|---|---|---|---|
+| 1. おそら | `lock_01_sky.png` 空と雲、吊るし星、イラストの子が月みたいに昇ってくる | `home_01_sky.png` | `medium_sky` `small_moon` |
+| 2. プリクラ | `lock_02_purikura.png` ギンガムにラクガキ入りのプリクラシール | `home_02_purikura.png` | `medium_purikura` `small_polaroid_pink` |
+| 3. ロケット | `lock_03_locket.png` レースの楕円フレームとリボン、パールの飾り | `home_03_locket.png` | `medium_polaroids` `small_sticker_stars` `large_locket` |
+
+ロック画面は上の方を時計とウィジェットのためにあけてあります。
 
 ## 設定のしかた
 
@@ -33,9 +34,9 @@
 zipをダウンロード →「ファイル」アプリでタップして展開 → 使いたい画像を選択 → 共有ボタン →「画像を保存」。
 
 ### 2. 壁紙
-1. 設定 → 壁紙 →「新しい壁紙を追加」→「写真」で `lock_01_cover.png` を選ぶ
-2. 時計をタップして色を **プラム（こい紫）かピンク** にするとノートっぽくなります
-3. 「壁紙を両方に設定」ではなく **「ホーム画面をカスタマイズ」** →「写真」で `home_01_notebook.png` などを選ぶ（ぼかしはオフ）
+1. 設定 → 壁紙 →「新しい壁紙を追加」→「写真」で `lock_01_sky.png` などを選ぶ
+2. 時計をタップして色を **プラム（こい紫）** にすると、プレビューと同じ雰囲気になります
+3. 「壁紙を両方に設定」ではなく **「ホーム画面をカスタマイズ」** →「写真」でペアのホーム画面（`home_01_sky.png` など）を選ぶ（ぼかしはオフ）
 
 ### 3. アイコン（ショートカットAppで設定）
 1. 「ショートカット」App → 右上の「＋」
@@ -115,18 +116,17 @@ iOS 18以降なら、ホーム画面を長押し →「編集」→「カスタ�
 | 53_cat.png | なんでも |
 | 54_butterfly.png | なんでも |
 
-`icons_tab/` は GoodNotes のノートや手帳アプリ、`icons_art/` は好きなアプリ（写真・SNS・お絵かきなど）に使ってください。
+`icons_art/` は好きなアプリ（写真・SNS・お絵かきなど）に使ってください。
 
 ## クレジット
 
-- イラスト：「Mika's NOTEBOOK」に入っているイラストを使用しています
+- イラスト：Mikaのイラストを使用しています
 - アイコンの記号：[Phosphor Icons](https://phosphoricons.com)（MIT License）を色と影をつけて加工
-- フォント：GNU FreeMono Bold（ノートと同じもの）、IPAゴシック
 
 ## 作り直し方（開発用）
 
 `src/` に画像を書き出すスクリプトがあります（Node.js ＋ Playwright ＋ Python/Pillow）。
-イラストは `pdfimages -j` でノートのPDFから取り出し、`src/art/` に置いてください。
+イラストは `src/art/` に置いてください（ファイル名は `src/lib.js` の `ART` を参照）。
 
 ```bash
 cd src && npm install && npm run build

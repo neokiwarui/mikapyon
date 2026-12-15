@@ -1,4 +1,4 @@
-// Shared design components matching "Mika's NOTEBOOK (Y2K, B5)"
+// Shared design components (Y2K pastel style: dots, gold stars, scallops, gingham, polaroids)
 const path = require('path');
 const fs = require('fs');
 
@@ -194,7 +194,7 @@ function scallopOval(cx, cy, rx, ry, { bump = 22, fill = C.scallop } = {}) {
 }
 
 // image placed with crop (cover) into a box
-function artImage(key, x, y, w, h, { pid = id('ac'), focus = null, zoom = 1 } = {}) {
+function artImage(key, x, y, w, h, { pid = id('ac'), focus = null, zoom = 1, rx = 0 } = {}) {
   const [f, fcx, fcy] = ART[key];
   const [iw, ih] = ART_SIZE[f];
   const cx = focus ? focus[0] : fcx, cy = focus ? focus[1] : fcy;
@@ -202,12 +202,13 @@ function artImage(key, x, y, w, h, { pid = id('ac'), focus = null, zoom = 1 } = 
   let ox = x + w / 2 - cx * s, oy = y + h / 2 - cy * s;
   ox = Math.min(x, Math.max(x + w - iw * s, ox));
   oy = Math.min(y, Math.max(y + h - ih * s, oy));
-  return `<clipPath id="${pid}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>
+  return `<clipPath id="${pid}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath>
     <image href="${artUrl(f)}" x="${ox}" y="${oy}" width="${iw * s}" height="${ih * s}" clip-path="url(#${pid})" preserveAspectRatio="none"/>`;
 }
 
-function artCircle(key, cx, cy, r, { zoom = 1 } = {}) {
-  const [f, fcx, fcy, fr] = ART[key];
+function artCircle(key, cx, cy, r, { zoom = 1, focus = null } = {}) {
+  const [f, acx, acy, fr] = ART[key];
+  const [fcx, fcy] = focus || [acx, acy];
   const [iw, ih] = ART_SIZE[f];
   const s = (r / fr) * zoom;
   const pid = id('cc');
@@ -263,7 +264,7 @@ function paperCard(x, y, w, h, rot = 0, { seed = 1, shadow = '#e5d6df' } = {}) {
   </g>`;
 }
 
-// outlined typewriter text with pink offset shadow (NOTEBOOK title look)
+// outlined typewriter text with pink offset shadow
 function outlinedText(txt, x, y, size, { anchor = 'middle', ls = 0, stroke = C.plum, shadow = C.pinkShadow, fill = '#fff', sw = null, family = 'FreeMonoBold' } = {}) {
   const w = sw || size * 0.055;
   const off = size * 0.045;
