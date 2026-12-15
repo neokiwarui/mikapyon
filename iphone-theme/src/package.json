@@ -1,0 +1,7 @@
+{
+  "name": "mika-iphone-theme",
+  "private": true,
+  "description": "Generator for Mika's iPhone theme (icons, wallpapers, widgets)",
+  "scripts": { "build": "node build.js .. && python3 mockup.py .." },
+  "dependencies": { "@phosphor-icons/core": "^2.1.1" }
+}
