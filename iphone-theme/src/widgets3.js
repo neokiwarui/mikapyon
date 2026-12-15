@@ -3,6 +3,7 @@ const L = require('./lib');
 const M = require('./motifs');
 const P = require('./motifs2');
 const W3 = require('./walls3');
+const I2 = require('./icons2');
 
 const widgets3 = {
   large_locket_cat: [[1092, 1146], () =>
@@ -27,10 +28,10 @@ const widgets3 = {
     P.starTape(110, 430, 200, 58, 38, { seed: 5 })],
 };
 
-// sticker icons on the pink star background
+// sticker icons on the same pale star tile as the app icons
 function starArtIcon(key, i, s = 1024) {
   return L.svgDoc(s, s,
-    P.starBg(s, s, { seed: 30 + i, n: 9, rmin: s * 0.045, rmax: s * 0.09, minGap: 1.4 }) +
+    I2.TILES.silver(s, 30 + i) +
     L.sticker(s / 2, s * 0.52, s * 0.36, (cx, cy, r) => L.artCircle(key, cx, cy, r), { ring: 0.085 }) +
     P.starTape(s * (i % 2 ? 0.78 : 0.24), s * 0.16, s * 0.38, s * 0.1, i % 2 ? 30 : -30, { seed: 40 + i }));
 }
