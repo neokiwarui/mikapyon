@@ -34,6 +34,9 @@ def status_bar(d, dark=PLUM):
         d.rounded_rectangle((960 + k * 20, 112 - hgt, 972 + k * 20, 112), radius=3, fill=dark)
 
 
+ART_PICK = ['art_11_cat.png', 'art_12_glasses.png', 'art_13_pinkhair.png', 'art_10_catgirl.png']
+
+
 def home(wall, medium, small, out):
     base = Image.open(f'{T}/wallpapers/{wall}').convert('RGBA')
     d = ImageDraw.Draw(base)
@@ -50,7 +53,7 @@ def home(wall, medium, small, out):
         paste_rounded(base, f'{T}/icons/{name}.png', xs[k % 4], y0 + (k // 4) * 270, S, S, R)
     yw = y0 + 4 * 270
     paste_rounded(base, f'{T}/widgets/{small}', 110, yw, 500, 500, 70)
-    for k, t in enumerate(['art_05_red.png', 'art_06_pink.png', 'art_04_stars.png', 'art_03_beanie.png']):
+    for k, t in enumerate(ART_PICK):
         paste_rounded(base, f'{T}/icons_art/{t}', xs[2 + k % 2], yw + (k // 2) * 300, S, S, R)
     d = ImageDraw.Draw(base)
     d.ellipse((636, 2440, 652, 2456), fill=(89, 74, 92, 200))
@@ -99,24 +102,16 @@ def framed(img, scale=0.3):
     return fr
 
 
-locks = [lock('lock_01_sky.png', 'lock_01_sky.png'), lock('lock_02_purikura.png', 'lock_02_purikura.png'), lock('lock_03_locket.png', 'lock_03_locket.png')]
-homes = [home('home_01_sky.png', 'medium_sky.png', 'small_moon.png', 'home_01_sky.png'),
-         home('home_02_purikura.png', 'medium_purikura.png', 'small_polaroid_pink.png', 'home_02_purikura.png'),
-         home('home_03_locket.png', 'medium_polaroids.png', 'small_sticker_stars.png', 'home_03_locket.png')]
+locks = [lock('lock_locket_cat_mika.png', 'lock_locket_cat_mika.png'), lock('lock_locket_cat.png', 'lock_locket_cat.png')]
+homes = [home('home_pink_stars.png', 'medium_mika.png', 'small_cat.png', 'home_pink_stars.png')]
 
-# overview: each lock screen above its matching home screen
 fr = [framed(x) for x in locks + homes]
 fw, fh = fr[0].width, fr[0].height
 gap = 60
 W = 3 * fw + 4 * gap
-H = 2 * fh + 3 * gap
-sheet = Image.new('RGBA', (W, H), (251, 244, 248, 255))
-d = ImageDraw.Draw(sheet)
-for y in range(0, H, 36):
-    for x in range(0, W, 36):
-        d.ellipse((x + 16, y + 16, x + 21, y + 21), fill=(241, 219, 230))
-for i in range(3):
-    sheet.alpha_composite(fr[i], (gap + i * (fw + gap), gap))
-    sheet.alpha_composite(fr[3 + i], (gap + i * (fw + gap), 2 * gap + fh))
+H = fh + 2 * gap
+sheet = Image.new('RGBA', (W, H), (244, 174, 210, 255))
+for i, f in enumerate(fr):
+    sheet.alpha_composite(f, (gap + i * (fw + gap), gap))
 sheet.convert('RGB').save(f'{OUT}/overview.png', optimize=True)
 print('ok')

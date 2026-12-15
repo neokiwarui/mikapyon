@@ -157,7 +157,7 @@ function bow(cx, cy, w, { fill = '#f2bcd6', deep = '#e39cbf', line = '#c46f9e', 
 }
 
 // oval locket: blue scallop lace + white mat + pearl trim + artwork
-function locket(key, cx, cy, rx, ry, { focus = null, zoom = 1 } = {}) {
+function locket(key, cx, cy, rx, ry, { focus = null, zoom = 1, lace = C.scallop, mat = '#fff' } = {}) {
   const pid = L.id('lk');
   const ix = rx * 0.86, iy = ry * 0.88;
   let pearls = '';
@@ -168,8 +168,8 @@ function locket(key, cx, cy, rx, ry, { focus = null, zoom = 1 } = {}) {
     pearls += `<circle cx="${px + 1.5}" cy="${py + 2.5}" r="${rx * 0.026}" fill="#b9a5b3" opacity=".35"/><circle cx="${px}" cy="${py}" r="${rx * 0.026}" fill="#fffaf6"/><circle cx="${px - rx * 0.008}" cy="${py - rx * 0.009}" r="${rx * 0.008}" fill="#fff"/>`;
   }
   return `<ellipse cx="${cx + rx * 0.05}" cy="${cy + ry * 0.06}" rx="${rx * 1.06}" ry="${ry * 1.05}" fill="#7a6170" opacity=".12"/>
-    ${L.scallopOval(cx, cy, rx, ry, { bump: rx * 0.065 })}
-    <ellipse cx="${cx}" cy="${cy}" rx="${rx * 0.93}" ry="${ry * 0.945}" fill="#fff"/>
+    ${L.scallopOval(cx, cy, rx, ry, { bump: rx * 0.065, fill: lace })}
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx * 0.93}" ry="${ry * 0.945}" fill="${mat}"/>
     <clipPath id="${pid}"><ellipse cx="${cx}" cy="${cy}" rx="${ix * 0.97}" ry="${iy * 0.975}"/></clipPath>
     <g clip-path="url(#${pid})">${L.artImage(key, cx - ix, cy - iy, ix * 2, iy * 2, { focus, zoom })}</g>
     ${pearls}`;

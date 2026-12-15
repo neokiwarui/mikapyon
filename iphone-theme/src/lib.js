@@ -41,12 +41,19 @@ const ART = {
   skull:   ['art-006.jpg', 380, 480, 330],
   brown:   ['art-007.jpg', 300, 230, 250],
   sketch:  ['p12-000.jpg', 330, 520, 330],
+  catgirl: ['new-catgirl.jpg', 500, 830, 240],
+  cat:     ['new-catgirl.jpg', 830, 450, 190],
+  glasses: ['new-glasses.jpg', 540, 800, 470],
+  pinkhair:['new-headphones.jpg', 360, 540, 330],
+  reporter:['new-reporter.jpg', 470, 470, 150],
 };
 const ART_SIZE = {
   'art-000.jpg': [800, 1042], 'art-001.jpg': [650, 879], 'art-002.jpg': [800, 1131],
   'art-003.jpg': [800, 951], 'art-004.jpg': [800, 1129], 'art-005.jpg': [800, 1136],
   'art-006.jpg': [800, 1189], 'art-007.jpg': [700, 522], 'p12-000.jpg': [800, 1008],
+  'new-catgirl.jpg': [1055, 1524], 'new-glasses.jpg': [1080, 1448], 'new-headphones.jpg': [1142, 1412], 'new-reporter.jpg': [1206, 1363],
 };
+const FONT_DIR = process.env.FONT_DIR || path.resolve(__dirname, 'fonts');
 const artUrl = (f) => 'file://' + path.join(ART_DIR, f);
 
 let uid = 0;
@@ -305,6 +312,8 @@ function svgDoc(w, h, body, defs = '') {
   @font-face{font-family:FreeMonoBold;src:url(file:///usr/share/fonts/truetype/freefont/FreeMonoBold.ttf)}
   @font-face{font-family:FreeMono;src:url(file:///usr/share/fonts/truetype/freefont/FreeMono.ttf)}
   @font-face{font-family:IPAGothic;src:url(file:///usr/share/fonts/opentype/ipafont-gothic/ipag.ttf)}
+  @font-face{font-family:MPRounded;src:url(file://${FONT_DIR}/MPLUSRounded1c-ExtraBold.ttf)}
+  @font-face{font-family:MPRoundedBlack;src:url(file://${FONT_DIR}/MPLUSRounded1c-Black.ttf)}
   html,body{margin:0;padding:0;background:transparent}
   svg{display:block}
   </style></head><body>

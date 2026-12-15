@@ -1,7 +1,6 @@
 # Mika's iPhone theme ★
 
-ドット柄、金の星、水色のスカラップ（雲形）、ピンクのギンガムチェック、パステルカラーとイラストを使ったiPhoneテーマです。
-壁紙はロック画面とホーム画面のペアで3パターンあります。
+ピンクの星柄、星のマスキングテープ、レースのロケットフレーム、ぷっくりしたカラフル文字とイラストを使ったiPhoneテーマです。
 
 ![preview](preview/overview.png)
 
@@ -9,24 +8,25 @@
 
 | フォルダ | 内容 | サイズ |
 |---|---|---|
-| `wallpapers/` | 壁紙 6枚（ロック画面とホーム画面のペア × 3） | 1320×2868 |
+| `wallpapers/` | 壁紙 3枚（ロック画面 2・ホーム画面 1） | 1320×2868 |
 | `icons/` | アプリアイコン 54種（色はミックス） | 1024×1024 |
 | `icons_by_color/` | 同じ54種を1色にそろえたもの（pink / lavender / blue / mint / yellow / peach） | 512×512 |
-| `icons_art/` | イラストのステッカーアイコン 9種 | 1024×1024 |
-| `widgets/` | 写真ウィジェット用の画像（小 4・中 3・大 2） | 小 510×510 / 中 1092×510 / 大 1092×1146 |
+| `icons_art/` | イラストのステッカーアイコン 14種（10〜14がピンクの星柄） | 1024×1024 |
+| `widgets/` | 写真ウィジェット用の画像（小 6・中 4・大 3） | 小 510×510 / 中 1092×510 / 大 1092×1146 |
 | `preview/` | 完成イメージ | |
 
 壁紙は iPhone 16 Pro Max のサイズで作っていますが、ほかの機種でも自動で縮小されてぴったり合います。
 
-### 壁紙（ロック画面 ＋ ホーム画面）
+### 壁紙
 
-| | ロック画面 | ホーム画面 | おすすめウィジェット |
-|---|---|---|---|
-| 1. おそら | `lock_01_sky.png` 空と雲、吊るし星、イラストの子が月みたいに昇ってくる | `home_01_sky.png` | `medium_sky` `small_moon` |
-| 2. プリクラ | `lock_02_purikura.png` ギンガムにラクガキ入りのプリクラシール | `home_02_purikura.png` | `medium_purikura` `small_polaroid_pink` |
-| 3. ロケット | `lock_03_locket.png` レースの楕円フレームとリボン、パールの飾り | `home_03_locket.png` | `medium_polaroids` `small_sticker_stars` `large_locket` |
+| ファイル | 内容 |
+|---|---|
+| `lock_locket_cat_mika.png` | ロック画面：女の子と猫の絵をレースのロケットに入れて、下に「mika」のぷっくり文字 |
+| `lock_locket_cat.png` | ロック画面：同じデザインの文字なし版 |
+| `home_pink_stars.png` | ホーム画面：ピンクの星柄と星のマスキングテープ |
 
 ロック画面は上の方を時計とウィジェットのためにあけてあります。
+ピンクの星柄に合うウィジェットは `medium_mika` `small_cat` `small_glasses` `large_locket_cat` です。
 
 ## 設定のしかた
 
@@ -34,9 +34,9 @@
 zipをダウンロード →「ファイル」アプリでタップして展開 → 使いたい画像を選択 → 共有ボタン →「画像を保存」。
 
 ### 2. 壁紙
-1. 設定 → 壁紙 →「新しい壁紙を追加」→「写真」で `lock_01_sky.png` などを選ぶ
-2. 時計をタップして色を **プラム（こい紫）** にすると、プレビューと同じ雰囲気になります
-3. 「壁紙を両方に設定」ではなく **「ホーム画面をカスタマイズ」** →「写真」でペアのホーム画面（`home_01_sky.png` など）を選ぶ（ぼかしはオフ）
+1. 設定 → 壁紙 →「新しい壁紙を追加」→「写真」で `lock_locket_cat_mika.png`（または文字なしの `lock_locket_cat.png`）を選ぶ
+2. 時計をタップして色を **プラム（こい紫）** にすると、ピンクの星柄の上でも読みやすく、プレビューと同じ雰囲気になります
+3. 「壁紙を両方に設定」ではなく **「ホーム画面をカスタマイズ」** →「写真」で `home_pink_stars.png` を選ぶ（ぼかしはオフ）
 
 ### 3. アイコン（ショートカットAppで設定）
 1. 「ショートカット」App → 右上の「＋」
@@ -122,11 +122,12 @@ iOS 18以降なら、ホーム画面を長押し →「編集」→「カスタ�
 
 - イラスト：Mikaのイラストを使用しています
 - アイコンの記号：[Phosphor Icons](https://phosphoricons.com)（MIT License）を色と影をつけて加工
+- 文字：[M PLUS Rounded 1c](https://fonts.google.com/specimen/M+PLUS+Rounded+1c)（SIL Open Font License）
 
 ## 作り直し方（開発用）
 
 `src/` に画像を書き出すスクリプトがあります（Node.js ＋ Playwright ＋ Python/Pillow）。
-イラストは `src/art/` に置いてください（ファイル名は `src/lib.js` の `ART` を参照）。
+イラストは `src/art/` に、フォント（M PLUS Rounded 1c の ExtraBold / Black）は `src/fonts/` に置いてください（イラストのファイル名は `src/lib.js` の `ART` を参照）。
 
 ```bash
 cd src && npm install && npm run build
