@@ -11,7 +11,7 @@ const only = process.argv[3]; // optional: icons | walls | widgets
     for (const [i, app] of I.APPS.entries()) await R.render(I2.starGlyphIcon(app, i), 1024, 1024, `${OUT}/icons/${name(i, app)}`);
     for (const [c, col] of I2.GLYPH.entries())
       for (const [i, app] of I.APPS.entries()) await R.render(I2.starGlyphIcon(app, i, 512, { colorIdx: c }), 512, 512, `${OUT}/icons_by_color/${col.name}/${name(i, app)}`);
-    for (const [k, key] of Object.keys(L.ART).entries()) await R.render(X.starArtIcon(key, k), 1024, 1024, `${OUT}/icons_art/art_${String(k + 1).padStart(2, '0')}_${key}.png`);
+    for (const [k, key] of Object.keys(L.ART).filter((a) => !a.startsWith('rain')).entries()) await R.render(X.starArtIcon(key, k), 1024, 1024, `${OUT}/icons_art/art_${String(k + 1).padStart(2, '0')}_${key}.png`);
   }
   if (!only || only === 'walls') {
     await R.render(W3.lockCat(), W3.W, W3.H, `${OUT}/wallpapers/lock_locket_cat.png`);

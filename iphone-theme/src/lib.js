@@ -46,12 +46,18 @@ const ART = {
   glasses: ['new-glasses.jpg', 540, 800, 470],
   pinkhair:['new-headphones.jpg', 360, 540, 330],
   reporter:['new-reporter.jpg', 470, 470, 150],
+  // theme 2 (rainy day)
+  rain:     ['new-rain.png', 415, 270, 200],
+  rainbag:  ['new-rain.png', 580, 650, 160],
+  rainskirt:['new-rain.png', 480, 1090, 240],
+  rainwalk: ['new-rain.png', 430, 560, 330],
 };
 const ART_SIZE = {
   'art-000.jpg': [800, 1042], 'art-001.jpg': [650, 879], 'art-002.jpg': [800, 1131],
   'art-003.jpg': [800, 951], 'art-004.jpg': [800, 1129], 'art-005.jpg': [800, 1136],
   'art-006.jpg': [800, 1189], 'art-007.jpg': [700, 522], 'p12-000.jpg': [800, 1008],
   'new-catgirl.jpg': [1055, 1524], 'new-glasses.jpg': [1080, 1448], 'new-headphones.jpg': [1142, 1412], 'new-reporter.jpg': [1206, 1363],
+  'new-rain.png': [805, 1531],
 };
 const FONT_DIR = process.env.FONT_DIR || path.resolve(__dirname, 'fonts');
 const artUrl = (f) => 'file://' + path.join(ART_DIR, f);
@@ -321,4 +327,4 @@ function svgDoc(w, h, body, defs = '') {
   </body></html>`;
 }
 
-module.exports = { C, ART, id, dotPattern, ginghamPattern, goldStar, sparkle, heart, bead, shade, washiStripe, tape, scallopRect, scallopOval, artImage, artCircle, sticker, polaroid, paperCard, outlinedText, pill, phosphor, svgDoc };
+module.exports = { C, ART, ART_SIZE, artUrl, id, dotPattern, ginghamPattern, goldStar, sparkle, heart, bead, shade, washiStripe, tape, scallopRect, scallopOval, artImage, artCircle, sticker, polaroid, paperCard, outlinedText, pill, phosphor, svgDoc };

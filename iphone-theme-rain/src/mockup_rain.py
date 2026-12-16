@@ -1,0 +1,117 @@
+import sys, os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+T = sys.argv[1]  # theme dir
+OUT = os.path.join(T, 'preview')
+os.makedirs(OUT, exist_ok=True)
+F_IPA = '/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf'
+F_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+PLUM = (62, 53, 56)
+PINK = (246, 237, 221)
+
+
+def rmask(w, h, r):
+    m = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=r, fill=255)
+    return m
+
+
+def paste_rounded(base, img, x, y, w, h, r):
+    im = Image.open(img).convert('RGBA').resize((w, h), Image.LANCZOS)
+    sh = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((x + 4, y + 10, x + w + 4, y + h + 10), radius=r, fill=(50, 70, 60, 45))
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    base.paste(im, (x, y), rmask(w, h, r))
+
+
+def status_bar(d, dark=PLUM):
+    d.text((150, 62), '9:41', font=ImageFont.truetype(F_BOLD, 52), fill=dark)
+    d.rounded_rectangle((470, 34, 850, 140), radius=53, fill=(0, 0, 0))
+    d.rounded_rectangle((1080, 72, 1170, 114), radius=12, outline=dark, width=5)
+    d.rounded_rectangle((1089, 81, 1150, 105), radius=6, fill=dark)
+    d.rounded_rectangle((1174, 85, 1182, 101), radius=3, fill=dark)
+    for k, hgt in enumerate([14, 22, 30, 38]):
+        d.rounded_rectangle((960 + k * 20, 112 - hgt, 972 + k * 20, 112), radius=3, fill=dark)
+
+
+ART_PICK = ['art_01_rain.png', 'art_03_rainskirt.png', 'art_02_rainbag.png', 'art_04_rainwalk.png']
+
+
+def home(wall, medium, small, out):
+    base = Image.open(f'{T}/wallpapers/{wall}').convert('RGBA')
+    d = ImageDraw.Draw(base)
+    status_bar(d)
+    xs = [110, 410, 710, 1010]
+    S, R = 200, 46
+    paste_rounded(base, f'{T}/widgets/{medium}', 110, 250, 1100, 514, 70)
+    pick = ['02_messages', '03_line', '04_camera', '05_photos',
+            '16_instagram', '15_youtube', '13_music', '09_calendar',
+            '12_goodnotes', '41_diary', '28_money', '23_weather',
+            '22_maps', '38_train', '21_shopping', '06_settings']
+    y0 = 840
+    for k, name in enumerate(pick):
+        paste_rounded(base, f'{T}/icons/{name}.png', xs[k % 4], y0 + (k // 4) * 270, S, S, R)
+    yw = y0 + 4 * 270
+    paste_rounded(base, f'{T}/widgets/{small}', 110, yw, 500, 500, 70)
+    for k, t in enumerate(ART_PICK):
+        paste_rounded(base, f'{T}/icons_art/{t}', xs[2 + k % 2], yw + (k // 2) * 300, S, S, R)
+    d = ImageDraw.Draw(base)
+    d.ellipse((636, 2440, 652, 2456), fill=(62, 53, 56, 200))
+    d.ellipse((668, 2440, 684, 2456), fill=(62, 53, 56, 90))
+    blurred = base.filter(ImageFilter.GaussianBlur(30))
+    base.paste(blurred.crop((40, 2500, 1280, 2790)), (40, 2500), rmask(1240, 290, 120))
+    dock = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    ImageDraw.Draw(dock).rounded_rectangle((40, 2500, 1280, 2790), radius=120, fill=(255, 255, 255, 110))
+    base.alpha_composite(dock)
+    for k, name in enumerate(['01_phone', '07_safari', '08_mail', '13_music']):
+        paste_rounded(base, f'{T}/icons/{name}.png', xs[k], 2545, S, S, R)
+    ImageDraw.Draw(base).rounded_rectangle((500, 2826, 820, 2840), radius=7, fill=(40, 30, 40))
+    base.convert('RGB').save(f'{OUT}/{out}', optimize=True)
+    return base
+
+
+def lock(wall, out):
+    base = Image.open(f'{T}/wallpapers/{wall}').convert('RGBA')
+    d = ImageDraw.Draw(base)
+    status_bar(d)
+    f_date = ImageFont.truetype(F_IPA, 64)
+    txt = '12月15日 火曜日'
+    w = d.textlength(txt, font=f_date)
+    d.text(((1320 - w) / 2, 300), txt, font=f_date, fill=PLUM)
+    f_time = ImageFont.truetype(F_BOLD, 330)
+    w = d.textlength('9:41', font=f_time)
+    d.text(((1320 - w) / 2 + 12, 412), '9:41', font=f_time, fill=PINK)
+    d.text(((1320 - w) / 2, 400), '9:41', font=f_time, fill=PLUM)
+    for cx in (190, 1130):
+        d.ellipse((cx - 80, 2580, cx + 80, 2740), fill=(60, 50, 60, 150))
+    d.rounded_rectangle((175, 2620, 205, 2700), radius=8, outline='white', width=6)
+    d.rounded_rectangle((1090, 2635, 1170, 2690), radius=12, outline='white', width=6)
+    d.ellipse((1115, 2647, 1145, 2677), outline='white', width=5)
+    d.rounded_rectangle((500, 2826, 820, 2840), radius=7, fill=(40, 30, 40))
+    base.convert('RGB').save(f'{OUT}/{out}', optimize=True)
+    return base
+
+
+def framed(img, scale=0.3):
+    w, h = int(1320 * scale), int(2868 * scale)
+    im = img.convert('RGB').resize((w, h), Image.LANCZOS)
+    pad = 14
+    fr = Image.new('RGBA', (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
+    ImageDraw.Draw(fr).rounded_rectangle((0, 0, w + pad * 2 - 1, h + pad * 2 - 1), radius=66, fill=(52, 44, 54))
+    fr.paste(im, (pad, pad), rmask(w, h, 54))
+    return fr
+
+
+locks = [lock('lock_rain_print.png', 'lock_rain_print.png'), lock('lock_rain_full.png', 'lock_rain_full.png')]
+homes = [home('home_rain.png', 'medium_rain_stickers.png', 'small_umbrella.png', 'home_rain.png')]
+
+fr = [framed(x) for x in locks + homes]
+fw, fh = fr[0].width, fr[0].height
+gap = 60
+W = len(fr) * fw + (len(fr) + 1) * gap
+H = fh + 2 * gap
+sheet = Image.new('RGBA', (W, H), (201, 211, 196, 255))
+for i, f in enumerate(fr):
+    sheet.alpha_composite(f, (gap + i * (fw + gap), gap))
+sheet.convert('RGB').save(f'{OUT}/overview.png', optimize=True)
+print('ok')
