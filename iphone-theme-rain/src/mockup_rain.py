@@ -102,7 +102,7 @@ def framed(img, scale=0.3):
     return fr
 
 
-locks = [lock('lock_rain_print.png', 'lock_rain_print.png'), lock('lock_rain_full.png', 'lock_rain_full.png')]
+locks = [lock('lock_rain_full.png', 'lock_rain_full.png')]
 homes = [home('home_rain.png', 'medium_rain_stickers.png', 'small_umbrella.png', 'home_rain.png')]
 
 fr = [framed(x) for x in locks + homes]

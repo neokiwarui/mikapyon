@@ -320,6 +320,8 @@ function svgDoc(w, h, body, defs = '') {
   @font-face{font-family:IPAGothic;src:url(file:///usr/share/fonts/opentype/ipafont-gothic/ipag.ttf)}
   @font-face{font-family:MPRounded;src:url(file://${FONT_DIR}/MPLUSRounded1c-ExtraBold.ttf)}
   @font-face{font-family:MPRoundedBlack;src:url(file://${FONT_DIR}/MPLUSRounded1c-Black.ttf)}
+  @font-face{font-family:HachiMaru;src:url(file://${FONT_DIR}/HachiMaruPop-Regular.ttf)}
+  @font-face{font-family:DotGothic;src:url(file://${FONT_DIR}/DotGothic16-Regular.ttf)}
   html,body{margin:0;padding:0;background:transparent}
   svg{display:block}
   </style></head><body>
